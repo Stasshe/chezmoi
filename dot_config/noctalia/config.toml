@@ -11,7 +11,7 @@ copy_to_clipboard = true
 [bar.main]
 start = ["launcher", "wallhaven", "taskbar", "claude-pulse", "ai-usage"]
 center = ["clock"]
-end = ["media", "media-offset", "tray", "notifications", "clipboard", "network", "bluetooth", "volume", "brightness", "battery", "control-center", "session"]
+end = ["media", "media-offset", "tray", "notifications", "clipboard", "ocr", "network", "bluetooth", "volume", "brightness", "battery", "control-center", "session"]
 
 [widget.wallhaven]
 type = "noctalia/wallhaven:wallhaven"
@@ -21,6 +21,9 @@ type = "lowcache/claude-companion:pulse"
 
 [widget.ai-usage]
 type = "local/ai-usage:bar"
+
+[widget.ocr]
+type = "fel/ocr:ocr"
 
 [widget.clock]
 format = "{:%m/%d (%a) %H:%M}"
@@ -62,7 +65,10 @@ path = "~/Pictures/Wallpapers/wallhaven-y8622k.jpg"
 enabled = false
 
 [plugins]
-enabled = ["noctalia/wallhaven", "lowcache/claude-companion", "local/ai-usage"]
+enabled = ["noctalia/wallhaven", "lowcache/claude-companion", "local/ai-usage", "fel/ocr"]
+
+[plugin_settings."fel/ocr"]
+languages = "eng"
 
 [theme]
 mode = "dark"

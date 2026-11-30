@@ -132,9 +132,14 @@ present = [
     "wireshark-qt",
     "traceroute",
     "grim",
+    "slurp",
+    "tesseract",
+    "tesseract-data-eng",
     "blender",
     "zip",
     "pinta",
+    "ollama",
+    "ollama-vulkan",
 ]
 absent = [
     "fcitx5-gtk",
