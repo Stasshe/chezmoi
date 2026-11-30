@@ -36,10 +36,11 @@ tmux上でcodex TUI(`codex exec`ではない)を操作し実装させる。
 
 ## 起動
 
-1. `tmux ls` で既存確認(既存は触らない)。`tmux new-session -d -s codex4claude-<slug> -c <pwd>`(cmdは渡さない)。
-2. `tmux send-keys -t <name> "codex -m gpt-6.1-sol -c model_reasoning_effort=\"high\" -c agents.max_concurrent_threads_per_session=30" Enter`
-3. `until tmux capture-pane -p -t <name> | grep -q "Ask Codex"; do sleep 2; done`。更新ダイアログは `2`+Enter。
-4. 依頼文をscratchpadに書き(codexにもscratchpadの絶対パスを使わせる)、`send-keys -l 'Read <path> and follow it.'` → 別呼び出しで `Enter`。送信を確認(残っていればEnter再送)。
+sessionの起こし方・入力・開始確認は`tmux` skillに従う。ここではその差分だけ。
+
+1. session名は`codex4claude-<slug>`。
+2. 起動cmdは`codex -m gpt-6.1-sol -c model_reasoning_effort="high" -c agents.max_concurrent_threads_per_session=30`。更新ダイアログは `2`+Enter。
+3. 依頼文はscratchpadに書き、codexにもscratchpadの絶対パスを使わせる。
    - 作業中の追加指示はキューされ次のtool呼出し後に届く。差し込みは最小限に。急ぐ時だけEsc。
 - codexにだけ入っているスキル(例: ui-ux-pro-max)もある。Claude側に無くても「無い」と判断しない。
 
@@ -47,7 +48,7 @@ tmux上でcodex TUI(`codex exec`ではない)を操作し実装させる。
 
 Monitor 1本(`timeout_ms` 1800000、切れたら即張り直し):
 ```
-( while :; do a=$(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo); if [ "$a" -lt 5 ]; then echo "LOW MEMORY: ${a}GiB available"; sleep 60; fi; for s in <sessions>; do if tmux capture-pane -p -t $s 2>/dev/null | tail -6 | grep -q "at capacity"; then echo "$s: model at capacity"; sleep 50; fi; done; sleep 10; done ) & bash ~/.claude/skills/codex4claude/watch.sh <sessions> 2>&1; kill %1
+( while :; do a=$(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo); if [ "$a" -lt 5 ]; then echo "LOW MEMORY: ${a}GiB available"; sleep 60; fi; for s in <sessions>; do if tmux capture-pane -p -t $s 2>/dev/null | tail -6 | grep -q "at capacity"; then echo "$s: model at capacity"; sleep 50; fi; done; sleep 10; done ) & bash ~/.claude/skills/tmux/watch.sh <sessions> 2>&1; kill %1
 ```
 - `pending questions`: 下の「質問への回答」。張り直し直後は既に答えた質問が再検知されることがある。
 - `turn finished`: 結果を読んでユーザーへ要約。待機中なら、ユーザーから来ている問題をそのまま渡すか、同じ領域で「正本に照らして残りを洗い出して進めよ」と1行。
