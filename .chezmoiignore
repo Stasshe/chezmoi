@@ -41,6 +41,7 @@ memo.md
 .config/hypr/
 .config/kitty/
 .config/noctalia/
+.config/systemd/user/ollama.service
 .config/xdg-desktop-portal/hyprland-portals.conf
 {{- end }}
 

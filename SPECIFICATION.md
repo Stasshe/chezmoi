@@ -10,7 +10,7 @@ Hyprlandのワークスペース移動はSuper+Ctrl+H/J/K/Lまたは矢印を使
 
 Hyprlandはモニターごとに10ワークスペースを持つ。番号帯の順序はディスプレイの物理配置から分離し、専用TUIで編集する。保存先は端末ローカルの`~/.config/hypr/custom/workspace-order.conf`で、chezmoi・Gitの管理対象外とする。未保存時は物理配置順を使う。外部モニターはserial、serialを持たないモニターは出力名で識別し、未接続時も保存順を維持する。未登録の接続済み出力は物理配置順で後続させる。モニター切断で不要になった番号帯のウィンドウは1–10の対応番号へ戻す。13は3、20は10へ戻す。余剰ワークスペースは残さない。
 
-Super+Shift+SとPrintはGNOME標準のスクリーンショットUIを開く。
+Super+Shift+SとPrintはGNOME標準のスクリーンショットUIを開く。HyprlandではNoctaliaバーのOCRアイコンから画面範囲を選ぶ。Tesseractが英語をローカルで認識し、テキストをクリップボードに入れる。
 
 切替グリッドは半透明の暗いガラスと紫の選択枠で描く。Workspace Matrix本体は変更しない。
 

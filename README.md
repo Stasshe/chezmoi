@@ -73,6 +73,20 @@ and C library manuals. See the
 [Neovim C workflow](dot_config/nvim/README.md#c-development)
 for installation, build commands, and key bindings.
 
+## Local Ollama on Arch
+
+```bash
+saya install ollama ollama-vulkan
+chezmoi apply ~/.config/systemd/user/ollama.service
+systemctl --user daemon-reload
+systemctl --user enable --now ollama.service
+ollama run qwen3.5:4b --think=false
+```
+
+The user service starts at login, listens on `127.0.0.1:11434`, and enables
+Vulkan inference on integrated GPUs such as the Radeon 780M. Models are stored
+in `~/.ollama/models`.
+
 ## Hyprland
 
 On Arch, install the complete Hyprland session explicitly when needed:
@@ -207,6 +221,13 @@ application), `Alt+G`/`Alt+;` (send Home/End to the focused application),
 (Wallhaven search), `Super+E` (Nautilus), `Super+W` (browser), `Super+I` (Noctalia
 settings), and releasing either `Super` key on its own to open the launcher.
 Using `Super` in a shortcut such as `Super+Return` leaves the launcher closed.
+
+Click the OCR scan icon next to the clipboard icon in the Noctalia bar and drag
+over the text to copy it. The OCR recognizes English locally.
+On an existing setup, install its dependencies with
+`saya install slurp tesseract tesseract-data-eng`.
+If Noctalia was already running, toggle OCR off and back on under Settings →
+Plugins after installing the packages.
 
 Open a new WSL session after setup so the Docker group membership takes effect.
 
