@@ -222,6 +222,9 @@ application), `Alt+G`/`Alt+;` (send Home/End to the focused application),
 settings), and releasing either `Super` key on its own to open the launcher.
 Using `Super` in a shortcut such as `Super+Return` leaves the launcher closed.
 
+For intermittent ELAN trackpad freezes and clicks on the IdeaPad Slim 5, see
+the [trackpad recovery runbook](docs/trackpad.md).
+
 Click the OCR scan icon next to the clipboard icon in the Noctalia bar and drag
 over the text to copy it. The OCR recognizes English locally.
 On an existing setup, install its dependencies with
