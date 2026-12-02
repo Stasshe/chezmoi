@@ -22,8 +22,8 @@ tmux上でcodex TUI(`codex exec`ではない)を操作し実装させる。
 ## 役割
 
 - Claude: 依頼・監視・質問への回答。**コードは書かない。** 触るのはユーザー決定事項のdocs記録、scratchpadの依頼文、監視スクリプトだけ。
-- codex `gpt-6.1-sol`(effort high): 領域の責任者オーケストレータ。自分ではコードを書かない。
-- subagent `gpt-6-luna`: 実装担当。最大限並列。難所(状態機械・DB権限/並行性・認証・中核の業務計算)は `gpt-6.1-sol` subagent可。
+- codex `gpt-6.2-sol`(effort high): 領域の責任者オーケストレータ。自分ではコードを書かない。
+- subagent `gpt-6.2-sol or 6.1-terra`: 実装担当。最大限並列。難所(状態機械・DB権限/並行性・認証・中核の業務計算)は `gpt-6.1-sol` subagent可。
 - 進め方は rapid-prototype-coder と同じ: 全体を先に動かす。型安全・800行上限・デッドコードなしは守る。
 
 ## 体制
@@ -39,7 +39,7 @@ tmux上でcodex TUI(`codex exec`ではない)を操作し実装させる。
 sessionの起こし方・入力・開始確認は`tmux` skillに従う。ここではその差分だけ。
 
 1. session名は`codex4claude-<slug>`。
-2. 起動cmdは`codex -m gpt-6.1-sol -c model_reasoning_effort="high" -c agents.max_concurrent_threads_per_session=30`。更新ダイアログは `2`+Enter。
+2. 起動cmdは`codex -m gpt-6.2-sol -c model_reasoning_effort="high" -c agents.max_concurrent_threads_per_session=30`。更新ダイアログは `2`+Enter。
 3. 依頼文はscratchpadに書き、codexにもscratchpadの絶対パスを使わせる。
    - 作業中の追加指示はキューされ次のtool呼出し後に届く。差し込みは最小限に。急ぐ時だけEsc。
 - codexにだけ入っているスキル(例: ui-ux-pro-max)もある。Claude側に無くても「無い」と判断しない。
@@ -125,7 +125,7 @@ Monitor 1本(`timeout_ms` 1800000、切れたら即張り直し):
 ## 依頼文テンプレ
 
 ```
-あなたはオーケストレータ。自分ではコードを書くな。コードは全てmodel `gpt-6-luna` のsubagentに書かせよ(並列で大量に)。難所は `gpt-6.1-sol` subagent可。
+あなたはオーケストレータ。自分ではコードを書くな。コードは全てmodel `gpt-6-luna` のsubagentに書かせよ(並列で大量に)。難所は `gpt-6.2-sol` subagent可。
 あなたは「<領域>全部」の責任者。私の個別指示を待たず、正本(<パス>)に照らして残作業・不具合を自分で洗い出し、最後まで片付けよ。業務判断が必要な時だけ質問せよ。
 
 # タスク
