@@ -112,6 +112,8 @@ monitors by serial number and retains disconnected monitors in the saved order.
 The order is stored locally in `~/.config/hypr/custom/workspace-order.conf`,
 outside chezmoi and Git. Until an order is saved, connected monitors are ordered
 by their display positions.
+The built-in `eDP-1` panel uses 10-bit color by default. Hyprland loads the
+layout saved by Display Settings (`nwg-displays`) after the default monitor rules.
 The center clock shows `MM/DD (weekday) HH:MM` in 24-hour time. Claude
 Companion sits to its left and reports Claude Code lifecycle state. The adjacent
 AI usage widget shows the current Codex and Claude plan-window utilization and
