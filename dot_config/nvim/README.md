@@ -70,6 +70,12 @@ Neo-treeの横幅はリサイズ後と閉じる直前にNeovim stateへ保存し
 HTMLファイルではnormal modeの`<Space>fB`（大文字の`B`）で現在のファイルを既定のブラウザで開く。
 先に`:w`で保存する。ブラウザにはディスク上の内容が表示される。
 
+## 文字数表示
+
+Markdown（`.md`）とプレーンテキスト（`.txt`）では、ステータスライン右側にバッファ全体の文字数を表示する。
+Unicodeコードポイント単位で、空白とMarkdownの記号も数える。改行は集計から除く。
+保存前の編集も表示に反映する。
+
 ## Linting and formatting
 
 JavaScript and TypeScript linting and formatting run through each project's CLI
