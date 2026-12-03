@@ -134,6 +134,9 @@ Wayland backends are selected for Chrome, Electron, GTK, Firefox, Qt, and SDL
 before their X11 fallbacks. XWayland use remains limited to applications
 without a reliable native Wayland path.
 
+`init/hypr.sh` also installs a udev rule that disables USB autosuspend for the
+internal MediaTek Bluetooth adapter (`0489:e0cd`).
+
 On Arch, run `init/virtualization.sh` separately to enable libvirt socket
 activation, prepare its default autostarted NAT network, and download and
 verify the Kali QEMU image. The verified image is extracted into libvirt's

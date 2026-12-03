@@ -1,0 +1,2 @@
+# btusb can enable autosuspend when it binds to the USB interface.
+ACTION=="add|bind|change", SUBSYSTEM=="usb", DRIVER=="btusb", ATTRS{idVendor}=="0489", ATTRS{idProduct}=="e0cd", ATTR{../power/control}="on"

@@ -26,6 +26,7 @@ if ! getent passwd greeter >/dev/null; then
 fi
 
 sudo install -Dm644 "$root/greetd.toml" /etc/greetd/config.toml
+sudo install -Dm644 "$root/99-bluetooth-power.rules" /etc/udev/rules.d/99-bluetooth-power.rules
 sudo install -d -o greeter -g greeter /var/lib/noctalia-greeter
 if systemctl cat sddm.service >/dev/null 2>&1; then
   sudo systemctl disable sddm.service

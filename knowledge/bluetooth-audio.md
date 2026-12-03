@@ -227,6 +227,6 @@ pw-record --target 'bluez_input.58:18:62:07:75:BD' <output.wav>
 - Discord AudioService子processだけkill: 復旧せず。Discord本体完全再起動で復旧。
 - `force_scofix`: 未適用。今回の確認済み修正ではない。
 
-## 残件
+## 永続設定
 
-`power/control=on`はruntimeのみ。reboot後に再発し得る。永続化はUSB pathでなく`0489:e0cd`をmatchするudev ruleが必要。ただし本セッションでは未実装・未検証。chezmoi管理外の`/etc`を直接編集せず、既存のsystem設定適用方式を確認して追加する。
+[`init/hypr.sh`](../init/hypr.sh) が [udevルール](../init/99-bluetooth-power.rules) をインストールする。USB ID `0489:e0cd` の `btusb` インターフェースの認識・バインド時に、親USBデバイスの `power/control` を `on` に設定する。
