@@ -85,6 +85,8 @@
       "Bash(gh repo delete *)",
       "Bash(gh auth token *)",
       "Bash(gh secret set *)",
+      "Bash(gh pr merge)",
+      "Bash(gh pr merge *)",
       "Bash(pass *)",
       "Read(~/.ssh/**)",
       "Read(~/.aws/**)",
