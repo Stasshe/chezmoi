@@ -70,8 +70,6 @@
       "Bash(wget * | bash)",
       "Bash(git push)",
       "Bash(git push *)",
-      "Bash(git reset --hard)",
-      "Bash(git reset --hard *)",
       "Bash(git clean -fd *)",
       "Bash(git clean -fdx *)",
       "Bash(git rebase *)",
