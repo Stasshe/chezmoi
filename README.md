@@ -128,11 +128,13 @@ and downloads into `~/Pictures/Wallpapers`; the bar wallpaper button and
 `Ctrl+Super+T` open its browser.
 
 `init/hypr.sh` configures Noctalia Greeter under greetd and schedules it to
-replace SDDM on the next reboot. The greeter and Hyprland session use Wayland
-with a US-layout greeter and a machine-local US/JIS session layout. Native
-Wayland backends are selected for Chrome, Electron, GTK, Firefox, Qt, and SDL
-before their X11 fallbacks. XWayland use remains limited to applications
-without a reliable native Wayland path.
+replace SDDM on the next reboot. Password login through greetd unlocks the GNOME
+`login` keyring when it uses the same password as the account. Applications
+such as GitHub CLI can then access their saved credentials. The greeter and
+Hyprland session use Wayland with a US-layout greeter and a machine-local US/JIS
+session layout. Native Wayland backends are selected for Chrome, Electron, GTK,
+Firefox, Qt, and SDL before their X11 fallbacks. XWayland use remains limited to
+applications without a reliable native Wayland path.
 
 `init/hypr.sh` also installs a udev rule that disables USB autosuspend for the
 internal MediaTek Bluetooth adapter (`0489:e0cd`).
