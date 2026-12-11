@@ -65,6 +65,7 @@ present = [
     "gnupg",
     "hyprland",
     "imagemagick",
+    "iw",
     "kitty",
     "lsb-release",
     "man-db",

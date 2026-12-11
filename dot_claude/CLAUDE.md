@@ -8,11 +8,11 @@ Don't use pip directory. use uv.
 
 コードファイルは英語で書け
 
-git add, commit, pushを禁止する
+git pushを禁止する
 ブランチは--no-trackで切れ(origin/mainを上流にするな)
-git操作があった場合、大方私がやったことだから無視しろ
-例外として、issue,pr作成は許可性とする。私から許可が出ればghコマンドを使え。
+issue,pr作成は許可性とする。私から許可が出ればghコマンドを使え。
 sandbox制限でghがログインしてないように表示されることがあるが、気にするな。
+git commitはある程度の塊でしろ。
 
 親Folder名をFile名で繰り返すな。ただし、理解しやすさなどの十分な意図があるならok
 
