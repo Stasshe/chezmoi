@@ -26,7 +26,9 @@ description: tmuxでshell・長時間process・codex等のTUIを起動し、入�
 
 ## 完了待ち
 
-- 1本ならMonitor: `until tmux capture-pane -p -t NAME | grep -q "Worked for"; do sleep 15; done; echo done`
+- 1本ならMonitor: `until ! tmux capture-pane -p -t NAME | grep -qE "Working \(|esc to interrupt"; do sleep 15; done; echo done`
+- 完了は実行中の印が消えたことで判定する。`Worked for`は出ない版があり、同じsessionの前turnの`Worked for`も画面に残るので、それだけを待つと終わったturnを見落とすか、終わっていないturnを完了と取る。
+- 「途中」と報告する前に`capture-pane`で画面を直接読む。
 - 複数本や長時間はこのskillの`watch.sh <session>...`。質問待ち・turn終了・圧縮・停止・session終了を1行ずつ出す。
 - 完了後、`tmux capture-pane -p -t NAME -S -200 | grep -v '^\s*$' | tail -40`で結果を読む。
 
