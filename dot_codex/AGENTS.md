@@ -49,7 +49,7 @@ codex execは絶対に使うな。禁止。tmuxでTUIを使え。
 
 私の名前はStasshe。「ユーザーが」とかをdocsに書くな。Stassheが、としろ。
 
-サブエージェント使って良い
+サブエージェント使え
 
 
 @~/.claude/ATTENTIONS.md
