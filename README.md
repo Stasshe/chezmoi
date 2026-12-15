@@ -139,6 +139,9 @@ applications without a reliable native Wayland path.
 
 `init/hypr.sh` also installs a udev rule that disables USB autosuspend for the
 internal MediaTek Bluetooth adapter (`0489:e0cd`).
+It configures systemd-logind to suspend when the laptop lid closes, including
+while connected to a dock or an external monitor. The setting takes effect
+after the next boot or after `sudo systemctl reload systemd-logind.service`.
 
 On Arch, run `init/virtualization.sh` separately to enable libvirt socket
 activation, prepare its default autostarted NAT network, and download and
