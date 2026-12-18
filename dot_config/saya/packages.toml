@@ -111,6 +111,7 @@ present = [
     "bluez-utils",
     "vi",
     "zerotier-one",
+    "cloudflared",
     "tmux",
     "nwg-displays",
     "drawio-desktop",
