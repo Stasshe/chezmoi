@@ -52,6 +52,7 @@ end
 if is_file_exists(config_home .. "/hypr/monitors.lua") then
     require("monitors")
 end
+require("hyprland.home")
 
 -- Shell overrides --
 require("hyprland.shellOverrides.main")

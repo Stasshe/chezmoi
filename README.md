@@ -115,6 +115,10 @@ outside chezmoi and Git. Until an order is saved, connected monitors are ordered
 by their display positions.
 The built-in `eDP-1` panel uses 10-bit color by default. Hyprland loads the
 layout saved by Display Settings (`nwg-displays`) after the default monitor rules.
+Stasshe's home desk layout is fixed in `hyprland/home.lua`: while the home
+Philips 27E1N2600A (matched by serial) is connected, it sits at the origin with
+`eDP-1` below it, overriding Display Settings. Plugging or unplugging
+that monitor reloads the config.
 The center clock shows `MM/DD (weekday) HH:MM` in 24-hour time. Claude
 Companion sits to its left and reports Claude Code lifecycle state. The adjacent
 AI usage widget shows the current Codex and Claude plan-window utilization and
