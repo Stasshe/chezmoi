@@ -120,14 +120,6 @@
     ],
     "SessionStart": [
       {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node ~/.claude/hooks/shrink-mode-trackers.js"
-          }
-        ]
-      },
-      {
         "matcher": "*",
         "hooks": [
           {
@@ -188,16 +180,7 @@
   },
   "enabledPlugins": {
     "frontend-design@claude-plugins-official": true,
-    "caveman@caveman": true,
     "rust-analyzer-lsp@claude-plugins-official": true
-  },
-  "extraKnownMarketplaces": {
-    "caveman": {
-      "source": {
-        "source": "github",
-        "repo": "JuliusBrussee/caveman"
-      }
-    }
   },
   "effortLevel": "high",
   "theme": "dark",
