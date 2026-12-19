@@ -8,7 +8,7 @@ Don't use pip directory. use uv.
 
 コードファイルは英語で書け
 
-git commit, pushを禁止する
+git pushを禁止する
 ブランチは--no-trackで切れ(origin/mainを上流にするな)
 issue,pr作成は許可性とする。私から許可が出ればghコマンドを使え。
 sandbox制限でghがログインしてないように表示されることがあるが、気にするな。
