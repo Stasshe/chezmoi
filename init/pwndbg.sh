@@ -1,7 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# pwndbg ships in the distro repo, but its `di` (decompiler integration) command
+if [[ ! -r /etc/os-release ]]; then
+  exit 0
+fi
+
+. /etc/os-release
+
+if [[ "$ID" != "arch" ]]; then
+  exit 0
+fi
+
+# pwndbg ships in the Arch repo, but its `di` (decompiler integration) command
 # needs decomp2dbg, which no repository packages: the python client for gdb and a
 # matching Ghidra extension. Both are installed here.
 #

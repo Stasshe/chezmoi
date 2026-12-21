@@ -119,7 +119,7 @@ keeps their declarations available on Linux. Use four spaces for indentation;
 Neovim's `gg=G` reindents the entire file.
 
 For the course's interactive programs, open GDB in Neovim with
-`:split | terminal gdb --nx ./main`, then press `i` to type. `--nx` skips the
+`:split | terminal gdb --nx ./main`, then press `i` to type. On Arch, `--nx` skips the
 managed pwndbg configuration and shows the standard GDB interface used in class.
 Use `break main`, `run`, `next`, `p variable`, `set variable = value`,
 `continue`, and `quit`. This terminal accepts input for `scanf()`.
