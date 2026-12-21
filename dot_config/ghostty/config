@@ -81,6 +81,7 @@ keybind = ctrl+shift+f=unbind
 # Shell integration
 # ============================================================
 
+command = zsh
 shell-integration = zsh
 shell-integration-features = cursor,sudo,ssh-env,ssh-terminfo
 
