@@ -29,6 +29,7 @@ present = [
     "tar",
     "unzip",
     "wl-clipboard",
+    "tmux",
     "ydotool",
     "zenity",
     "zsh",
