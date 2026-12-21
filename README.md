@@ -253,7 +253,7 @@ Open a new WSL session after setup so the Docker group membership takes effect.
 On Ubuntu GNOME, setup also applies the managed dark desktop, persistent left dock,
 four fixed workspaces, icon theme, typography, wallpaper, and CPU and memory usage
 in the top panel.
-`Super+Shift+S` and `Print` open the standard GNOME screenshot interface.
+`Super+Shift+S` opens Flameshot and copies the selected area to the clipboard.
 
 ## iPhone file access
 
