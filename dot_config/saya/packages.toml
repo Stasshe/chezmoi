@@ -14,8 +14,6 @@ present = [
     "gh",
     "ghostty",
     "git",
-    "gir1.2-gda-5.0",
-    "gir1.2-gsound-1.0",
     "gnome-screenshot",
     "gnome-shell-extension-system-monitor",
     "gnome-system-monitor",

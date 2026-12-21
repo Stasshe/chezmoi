@@ -2,9 +2,7 @@
 
 Arch HyprlandではNoctaliaがchezmoi管理の壁紙を全画面へ表示する。壁紙の自動切替は行わない。AI usageのreset時刻はTokyo時間で表示する。
 
-GNOME 50の標準シェルを土台にする。暗色、紫のアクセント、常時表示する左側フローティングDock、2×2ワークスペース、専用壁紙で視覚を統一する。Show AppsはDock上端へ置く。上部パネルにはCPUとメモリの使用率を常時表示する。
-
-Workspace Matrixの切替ポップアップを表示する。サムネイルは使わず、IからIVまでの2×2グリッドを使う。アプリウィンドウはぼかさず、切替中の描画を安定させる。
+GNOME 50の標準シェルを土台にする。暗色、紫のアクセント、常時表示する左側フローティングDock、4つの固定ワークスペース、専用壁紙で視覚を統一する。Show AppsはDock上端へ置く。上部パネルにはCPUとメモリの使用率を常時表示する。
 
 Hyprlandのワークスペース移動はSuper+Ctrl+H/J/K/Lまたは矢印を使う。現在位置から相対移動し、1–10では循環させない。ウィンドウの方向移動はSuper+Shift+Y/U/I/Oを左/下/上/右として使う。Alt+H/J/K/Lはフォーカス中のアプリへ左/下/上/右キーを送る。
 
@@ -12,9 +10,7 @@ Hyprlandはモニターごとに10ワークスペースを持つ。番号帯の�
 
 Super+Shift+SとPrintはGNOME標準のスクリーンショットUIを開く。HyprlandではNoctaliaバーのOCRアイコンから画面範囲を選ぶ。Tesseractが英語をローカルで認識し、テキストをクリップボードに入れる。
 
-切替グリッドは半透明の暗いガラスと紫の選択枠で描く。Workspace Matrix本体は変更しない。
-
-外部テーマでShell構造を上書きしない。GNOME更新後も標準UIの可読性と操作を保つ。Shell 50対応版のBlur my ShellとBurn My Windowsだけを使い、通常時の壁紙はぼかさず、Overviewの静的ぼかし、パネルとDockの動的ぼかし、短いGlideで動きを作る。拡張本体はGNOME Extensions Webで管理し、chezmoiは設定だけを持つ。
+外部テーマでShell構造を上書きしない。GNOME更新後も標準UIの可読性と操作を保つ。Shell拡張はUbuntu標準のものとaptで導入するSystem Monitorだけを使う。
 
 Linux側の設定を正本としつつ、clipboardだけWindows executableへ委譲する。
 `~/.local/bin/h`は疑似端末出力から装飾を除いて`clip.exe`へ渡す。Neovimは

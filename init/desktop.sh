@@ -29,20 +29,6 @@ set_value() {
   printf '[desktop] skipped %s/%s: unavailable\n' "$schema" "$key"
 }
 
-set_extension_value() {
-  local schema_dir="$1"
-  local schema="$2"
-  local key="$3"
-  local value="$4"
-
-  if gsettings --schemadir "$schema_dir" writable "$schema" "$key" >/dev/null 2>&1; then
-    gsettings --schemadir "$schema_dir" set "$schema" "$key" "$value"
-    return
-  fi
-
-  printf '[desktop] skipped %s/%s: unavailable\n' "$schema" "$key"
-}
-
 enable_extension() {
   local uuid="$1"
   local enabled
@@ -78,7 +64,6 @@ set_value org.gnome.shell.extensions.system-monitor show-memory true
 set_value org.gnome.shell.extensions.system-monitor show-swap false
 set_value org.gnome.shell.extensions.system-monitor show-upload false
 set_value org.gnome.shell.extensions.system-monitor show-download false
-enable_extension copyous@boerdereinar.dev
 enable_extension system-monitor@gnome-shell-extensions.gcampax.github.com
 input_sources="[('ibus', 'mozc-jp')]"
 set_value org.gnome.desktop.input-sources sources "$input_sources"
@@ -131,35 +116,3 @@ set_value "$dock_schema" show-apps-at-top true
 set_value "$dock_schema" show-mounts false
 set_value "$dock_schema" show-trash false
 set_value "$dock_schema" scroll-action 'switch-workspace'
-
-copyous_schema_dir="$HOME/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/schemas"
-set_extension_value "$copyous_schema_dir" org.gnome.shell.extensions.copyous open-clipboard-dialog-shortcut "['<Alt><Super>v']"
-
-matrix_schema_dir="$HOME/.local/share/gnome-shell/extensions/wsmatrix@martin.zurowietz.de/schemas"
-matrix_schema='org.gnome.shell.extensions.wsmatrix-settings'
-set_extension_value "$matrix_schema_dir" "$matrix_schema" num-columns 2
-set_extension_value "$matrix_schema_dir" "$matrix_schema" num-rows 2
-set_extension_value "$matrix_schema_dir" "$matrix_schema" show-overview-grid true
-set_extension_value "$matrix_schema_dir" "$matrix_schema" show-popup true
-set_extension_value "$matrix_schema_dir" "$matrix_schema" show-thumbnails false
-set_extension_value "$matrix_schema_dir" "$matrix_schema" show-workspace-names true
-set_extension_value "$matrix_schema_dir" "$matrix_schema" scale 0.30
-
-blur_schema_dir="$HOME/.local/share/gnome-shell/extensions/blur-my-shell@aunetx/schemas"
-blur_schema='org.gnome.shell.extensions.blur-my-shell.overview'
-set_extension_value "$blur_schema_dir" "$blur_schema" blur true
-set_extension_value "$blur_schema_dir" "$blur_schema" brightness 0.52
-
-blur_schema='org.gnome.shell.extensions.blur-my-shell.panel'
-set_extension_value "$blur_schema_dir" "$blur_schema" blur true
-set_extension_value "$blur_schema_dir" "$blur_schema" brightness 0.48
-set_extension_value "$blur_schema_dir" "$blur_schema" static-blur false
-
-blur_schema='org.gnome.shell.extensions.blur-my-shell.dash-to-dock'
-set_extension_value "$blur_schema_dir" "$blur_schema" blur true
-set_extension_value "$blur_schema_dir" "$blur_schema" brightness 0.52
-set_extension_value "$blur_schema_dir" "$blur_schema" corner-radius 18
-set_extension_value "$blur_schema_dir" "$blur_schema" static-blur false
-
-blur_schema='org.gnome.shell.extensions.blur-my-shell.applications'
-set_extension_value "$blur_schema_dir" "$blur_schema" blur false

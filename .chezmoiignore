@@ -47,9 +47,7 @@ memo.md
 {{- end }}
 
 {{- if or (ne $distribution "ubuntu") $isWSL }}
-.config/burn-my-windows/
 .config/ghostty/
 .config/mozc/
 .local/share/backgrounds/
-.local/share/gnome-shell/
 {{- end }}

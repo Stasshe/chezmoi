@@ -25,12 +25,15 @@ paths=(
   ".config/matugen"
   ".config/quickshell"
   ".config/wlogout"
-{{- else if and (eq $distribution "ubuntu") $isWSL }}
+{{- else if eq $distribution "ubuntu" }}
   ".config/burn-my-windows"
+  ".local/share/gnome-shell/extensions/soft-grid@flux"
+{{- if $isWSL }}
   ".config/ghostty"
   ".config/mozc"
   ".local/share/backgrounds"
   ".local/share/gnome-shell"
+{{- end }}
 {{- end }}
 )
 
