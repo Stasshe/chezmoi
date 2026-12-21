@@ -17,12 +17,11 @@ local function setup_rust_dap_fallback()
           args = { "--port", "${port}" },
         },
       }
-  elseif vim.fn.executable "lldb-dap" == 1 or vim.fn.executable "lldb-vscode" == 1 then
-    local cmd = vim.fn.executable "lldb-dap" == 1 and "lldb-dap" or "lldb-vscode"
+  elseif vim.fn.executable "lldb-dap" == 1 then
     dap.adapters.lldb = dap.adapters.lldb
       or {
         type = "executable",
-        command = exepath_or_binary(cmd),
+        command = exepath_or_binary "lldb-dap",
         name = "lldb",
       }
   else
@@ -118,7 +117,7 @@ return {
     version = vim.fn.has "nvim-0.11" == 1 and "^6" or "^5",
     ft = "rust",
     opts = function()
-      -- DAP: rustaceanvim default adapter — `codelldb` or `lldb-dap` / `lldb-vscode` on PATH (e.g. mise).
+      -- DAP: rustaceanvim default adapter — `codelldb` or `lldb-dap` on PATH (e.g. mise).
       local server = {
         capabilities = rust_lsp_capabilities(),
         on_attach = function(client, bufnr)
