@@ -47,7 +47,8 @@ before using the IME. On Hyprland, Chrome uses native Wayland and its
 text-input-v3 integration for Fcitx5. Chezmoi applies common files plus the
 matching desktop configuration; it excludes Arch/Hyprland files on Ubuntu and
 Ubuntu/GNOME files on Arch or WSL. Ubuntu GNOME uses Ghostty, opened with
-`Super+Enter`, without a close confirmation; Arch Hyprland uses Kitty.
+`Super+Enter`, which always starts zsh and closes without confirmation; Arch
+Hyprland uses Kitty.
 
 Windows側へ`win32yank`を入れる。Neovimの通常yankはこれを通してWindows clipboardへ
 送られる。`dd`はWindows clipboardを更新しない。
