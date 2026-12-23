@@ -91,6 +91,9 @@ local function execute_tree(args)
   if args.toggle then save_current_tree_widths() end
 
   args.position = args.position or "left"
+  -- An explicit root skips neo-tree's "File not in cwd" prompt, which opens the
+  -- tree before it is answered and destroys the file window (neo-tree #2121).
+  args.dir = vim.fn.getcwd(-1, 0)
   require("neo-tree.command").execute(args, tree_config())
 end
 

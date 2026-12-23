@@ -1,13 +1,13 @@
 # AstroNvim Template
 
-**NOTE:** This is for AstroNvim v6+
+**NOTE:** This is for AstroNvim v7+
 
 A template for getting started with [AstroNvim](https://github.com/AstroNvim/AstroNvim)
 
 ## Versions and updates
 
 Neovim is pinned to `0.12.6` in the mise configuration. AstroNvim is pinned to
-`v6.1.1` in `lua/lazy_setup.lua`; its snapshot selects compatible core plugin
+`v7.1.3` in `lua/lazy_setup.lua`; its snapshot selects compatible core plugin
 versions. `lazy-lock.json` records the resolved plugin commits.
 
 Update plugins against the chezmoi source, then apply the resulting lockfile:
@@ -66,6 +66,8 @@ normal modeで入力中の数字countはstatusline右側に表示する。行指
 
 Neo-treeの横幅はリサイズ後と閉じる直前にNeovim stateへ保存し、再表示時や次回起動時に同じ幅へ戻す。
 再表示直後に既存windowへ入った場合も保存幅へ戻す。Neo-treeだけが残って全画面幅になった状態は保存しない。
+
+Neo-treeのrootは現在のtabのcwd。cwd内のファイルはtree上で選択し、cwd外のファイルを開いてもrootは変えない。
 
 HTMLファイルではnormal modeの`<Space>fB`（大文字の`B`）で現在のファイルを既定のブラウザで開く。
 先に`:w`で保存する。ブラウザにはディスク上の内容が表示される。
