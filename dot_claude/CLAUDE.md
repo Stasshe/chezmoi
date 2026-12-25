@@ -7,6 +7,7 @@
 Don't use pip directory. use uv.
 
 コードファイルは英語で書け
+セッションが長くなってきて、誤情報やゴミであふれてきたら、自発的にセッション切り替えを提案してこい
 
 git pushを禁止する
 ブランチは--no-trackで切れ(origin/mainを上流にするな)
