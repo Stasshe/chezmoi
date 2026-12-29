@@ -112,6 +112,11 @@
           {
             "type": "command",
             "command": "~/.claude/hooks/noctalia-pulse turn_end"
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/unverified-claim.py",
+            "timeout": 5
           }
         ]
       }
