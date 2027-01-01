@@ -1,7 +1,8 @@
 # Claude plugins
 
 Managed hooks report session activity to Noctalia and shrink mode trackers at
-session start. The status line displays session information.
+session start. The status line displays session information,
+including the effort the session actually runs at.
 
 These stop failures Claude kept repeating. Why each exists:
 `docs/claude-hooks_INTENT.md` in the chezmoi repository.

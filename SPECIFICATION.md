@@ -17,8 +17,13 @@ Linux側の設定を正本としつつ、clipboardだけWindows executableへ委
 `win32yank.exe`をproviderとし、UTF-8 textをWindows clipboardへ渡す。`dd`は
 clipboardを更新せずlineを削除する。
 
+# Claude Code
+
+effortは全モデルhigh。Opus 5.5以降は`~/.claude/settings.json`直下の`effortLevel`を無視するため、`modelSettings`でモデル別に指定する。新しいモデルを使うときはここへ足す。statuslineのeffortは設定値でなく、Claude Codeが渡すsessionの実値を出す。
+
 # Codex
 
+effortはhigh。
 Codexは確認なしでhostへアクセスできる。`git push`だけはcommand ruleで拒否し、実行をユーザーへ委ねる。
 
 # Container networking
