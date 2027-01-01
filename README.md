@@ -28,10 +28,9 @@ choose `View divergence from upstream`. The commit panel shows `Remote` and
 `Local` sections for that branch and its upstream; press `Esc` to return.
 
 To push a branch without checking it out, select it in `3 Local branches`, press
-`Enter` to list its commits, `Enter` again to list a commit's files, and `Enter`
-once more to confirm the push to `origin`. The target is always the branch
-selected in `3 Local branches`, including when the file list was opened from
-`4 Commits`.
+`Enter` to list its commits, and `P` to confirm the push to `origin`. The target
+is always the branch selected in `3 Local branches`, including when the commit
+list was opened from a remote branch or a tag.
 
 Files retired from chezmoi are listed explicitly in
 `run_once_before_cleanup.sh.tmpl`. Chezmoi reruns the cleanup when its rendered
