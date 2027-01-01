@@ -8,8 +8,9 @@ These stop failures Claude kept repeating. Why each exists:
 `docs/claude-hooks_INTENT.md` in the chezmoi repository.
 
 - `hooks/reply-check.py` (Stop) sends a reply back, at most once per prompt, when
-  it asserts a state ("不要です", "できません") without inspecting anything, asks for
-  a `git push` that is already done, or answers a Japanese prompt in English.
+  it says nothing has to be done ("不要です", "変更はありません") without inspecting
+  anything, asks for a `git push` that is already done, or answers a Japanese prompt
+  in English.
 - `hooks/plain-answer.py` (UserPromptSubmit) asks for a one-sentence answer with one
   example when Stasshe says the last reply made no sense ("つまり？").
 - `permissions.ask` in `.chezmoitemplates/claude-settings.json` confirms every
