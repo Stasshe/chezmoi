@@ -29,6 +29,13 @@
       "Bash(docker exec *)",
       "Bash(docker rm *)"
     ],
+    "ask": [
+      "Bash(gh workflow run *)",
+      "Bash(make *deploy*)",
+      "Bash(make *rollout*)",
+      "Bash(make *release-all*)",
+      "Bash(make *publish*)"
+    ],
     "deny": [
       "Bash(find / -delete)",
       "Bash(find / * -delete)",
@@ -101,6 +108,11 @@
           {
             "type": "command",
             "command": "~/.claude/hooks/noctalia-pulse turn_start"
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/plain-answer.py",
+            "timeout": 5
           }
         ]
       }
@@ -115,7 +127,7 @@
           },
           {
             "type": "command",
-            "command": "~/.claude/hooks/unverified-claim.py",
+            "command": "~/.claude/hooks/reply-check.py",
             "timeout": 5
           }
         ]

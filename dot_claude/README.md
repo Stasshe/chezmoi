@@ -3,10 +3,16 @@
 Managed hooks report session activity to Noctalia and shrink mode trackers at
 session start. The status line displays session information.
 
-`hooks/unverified-claim.py` (Stop) sends a reply back, at most once per human
-message, when it asserts a state ("不要です", "できません") and nothing was
-inspected since that message. The wording lives in `CLAIMS` and `NOT_CLAIMS`.
-Why it exists: `docs/unverified-claim_INTENT.md` in the chezmoi repository.
+These stop failures Claude kept repeating. Why each exists:
+`docs/claude-hooks_INTENT.md` in the chezmoi repository.
+
+- `hooks/reply-check.py` (Stop) sends a reply back, at most once per prompt, when
+  it asserts a state ("不要です", "できません") without inspecting anything, asks for
+  a `git push` that is already done, or answers a Japanese prompt in English.
+- `hooks/plain-answer.py` (UserPromptSubmit) asks for a one-sentence answer with one
+  example when Stasshe says the last reply made no sense ("つまり？").
+- `permissions.ask` in `.chezmoitemplates/claude-settings.json` confirms every
+  deploy or release command with Stasshe, in auto mode too.
 
 Install manually:
 ```bash
