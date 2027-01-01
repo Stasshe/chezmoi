@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Stop hook: send a reply back, once per human message, when it repeats a known failure.
 
-- unverified: asserts a state although nothing was inspected in this turn
+- unverified: says nothing has to be done although nothing was inspected in this turn
 - pushed: asks for a git push that is already done
 - english: answers a Japanese message in English
 """
@@ -14,14 +14,11 @@ import sys
 
 MARKER = "[reply-check]"
 
-# Assertions about state or necessity. Tune the wording here.
+# Assertions that nothing has to be done. Tune the wording here.
 CLAIMS = re.compile(
     r"不要(?:です|。|$)"
-    r"|(?:必要|作業|操作|変更|問題|影響)(?:は|も)?(?:ありません|無い|ない)(?!でした)"
+    r"|(?:作業|操作|変更|影響)(?:は|も)?(?:ありません|無い|ない)(?!でした)"
     r"|(?:要り|いり)ません(?!でした)|要らない"
-    r"|でき(?:ません(?!でした)|ない(?:です|。|$))"
-    r"|(?<!では)(?<!じゃ)(?:ありません(?!でした)|(?:無い|ない)です)"
-    r"|(?<!を)(?:入れ|通り)(?:ます|ません)(?!か|でした)"
 )
 
 # A sentence that admits doubt, or talks about Claude itself, is not such an assertion.
