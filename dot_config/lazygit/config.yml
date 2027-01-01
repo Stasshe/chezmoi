@@ -11,3 +11,12 @@ git:
   diffRenderers:
     - colorArg: always
       command: delta --dark --hunk-header-style=omit --line-numbers --paging=never
+customCommands:
+  - key: <enter>
+    context: commitFiles
+    description: Push selected branch
+    prompts:
+      - type: confirm
+        title: Push branch
+        body: "Push {{.SelectedLocalBranch.Name}} to origin?"
+    command: "git push -u origin {{.SelectedLocalBranch.Name | quote}}"
