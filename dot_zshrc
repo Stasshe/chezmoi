@@ -88,6 +88,7 @@ alias lad='lazydocker'
 alias lat='lazytmux'
 alias ch='chezmoi'
 alias fetch='git fetch -p'
+alias cl='claude'
 
 alias zap='JAVA_HOME="$(mise where java)" /usr/local/bin/zap.sh'
 alias nvi='nvim'
