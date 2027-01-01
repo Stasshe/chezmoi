@@ -1,5 +1,5 @@
 #!/bin/bash
-# Claude Code statusline: model name + pwd.
+# Claude Code statusline: model name, pwd, branch, and the session's live effort.
 #
 # settings.json:
 #   "statusLine": { "type": "command", "command": "bash ~/.claude/hooks/statusline.sh" }
@@ -10,8 +10,7 @@ MODEL=$(printf '%s' "$input" | jq -r '.model.display_name // "?"')
 RAW_DIR=$(printf '%s' "$input" | jq -r '.workspace.current_dir // .cwd // "?"')
 DIR="${RAW_DIR/#$HOME/\~}"
 
-SETTINGS="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json"
-EFFORT=$(jq -r '.effortLevel // empty' "$SETTINGS" 2>/dev/null)
+EFFORT=$(printf '%s' "$input" | jq -r '.effort.level // empty')
 
 BRANCH=$(git -C "$RAW_DIR" branch --show-current 2>/dev/null)
 

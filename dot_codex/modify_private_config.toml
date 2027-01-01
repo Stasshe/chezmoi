@@ -11,6 +11,11 @@
 {{- else -}}
 {{- $config = printf "sandbox_mode = \"danger-full-access\"\n%s" $config -}}
 {{- end -}}
+{{- if regexMatch `(?m)^model_reasoning_effort\s*=` $config -}}
+{{- $config = regexReplaceAll `(?m)^model_reasoning_effort\s*=.*$` $config `model_reasoning_effort = "high"` -}}
+{{- else -}}
+{{- $config = printf "model_reasoning_effort = \"high\"\n%s" $config -}}
+{{- end -}}
 {{- $agentsPattern := `(?m)^\[agents\][^\n]*(?:\n|$)(?:[^\[\n][^\n]*(?:\n|$)|\n)*` -}}
 {{- $agents := regexFind $agentsPattern $config -}}
 {{- if not $agents -}}
