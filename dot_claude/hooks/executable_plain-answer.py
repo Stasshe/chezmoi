@@ -9,7 +9,10 @@ LOST = re.compile(
     r"つまり[?？]|(?:なん|何)の話[?？]|(?:いみ|意味)が?(?:わから|分から)|わけ(?:わから|分から)"
     r"|(?:なに|何)が?(?:いい|言い)たい|どういうこと[?？]|よく(?:わから|分から)んかった"
 )
-PASTED = re.compile(r"<pasted_content.*?</pasted_content[^>]*>|```.*?```", re.DOTALL)
+# Background tasks and subagents also arrive as prompts, marked only by these tags.
+NOT_TYPED = re.compile(
+    r"<(pasted_content|task-notification|agent-message)\b.*?</\1[^>]*>|```.*?```", re.DOTALL
+)
 
 NOTE = (
     "Stassheには直前の返事が伝わっていない。結論を1文、具体例を1つで答える。"
@@ -20,7 +23,7 @@ NOTE = (
 
 def main():
     prompt = json.load(sys.stdin)["prompt"]
-    if LOST.search(PASTED.sub("", prompt)):
+    if LOST.search(NOT_TYPED.sub("", prompt)):
         print(NOTE)
 
 
