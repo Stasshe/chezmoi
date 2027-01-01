@@ -47,6 +47,9 @@ PUSH_COMMAND = re.compile(
     re.MULTILINE,
 )
 
+# Steps that move the branch first, so the push is for commits it does not have yet.
+MOVES_BRANCH = re.compile(r"git (?:-C \S+ )?(?:commit|merge)\b")
+
 TAG = re.compile(r"<[^>]+>")
 JAPANESE = re.compile(r"[ぁ-んァ-ヶ一-龠]")
 ENGLISH_WORD = re.compile(r"[A-Za-z]{2,}")
@@ -74,7 +77,7 @@ def commit_of(repo, ref):
 
 
 def check_pushed(reply, turn):
-    if "git commit" in reply:  # The push is for a commit that does not exist yet.
+    if MOVES_BRANCH.search(reply):
         return None
     for command in PUSH_COMMAND.finditer(reply):
         branch = command["branch"]
